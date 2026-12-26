@@ -272,7 +272,6 @@ layout {
 // spawn-at-startup "waybar"
 
 spawn-at-startup "noctalia"
-spawn-at-startup "1password"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
@@ -377,6 +376,26 @@ window-rule {
     }
 }
 
+window-rule {
+	match at-startup=true app-id="proton-mail"
+	match at-startup=true app-id="signal"
+	match app-id="vesktop"
+	open-on-workspace "chat"
+	open-maximized true
+}
+
+window-rule {
+	match at-startup=true app-id=r#"^librewolf$"#
+	open-on-workspace "main"
+}
+
+spawn-at-startup "librewolf"
+spawn-at-startup "proton-mail"
+spawn-at-startup "signal-desktop"
+
+workspace "main"
+workspace "chat"
+
 debug {
     // Allows notification actions and window activation from Noctalia.
     honor-xdg-activation-with-invalid-serial
@@ -402,14 +421,16 @@ binds {
     Mod+S { spawn-sh "noctalia msg panel-toggle control-center"; }
     // Mod+Comma { spawn-sh "noctalia msg settings-toggle"; }
     Alt+Tab { spawn-sh "noctalia msg window-switcher hold"; }
+	Mod+Delete { spawn-sh "noctalia msg notification-clear-active"; }
 
-    Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
+    Mod+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
 	Mod+E { spawn "nautilus"; }
-	Mod+Y { spawn "alacritty" "-e" "yazi"; }
+	Mod+Y { spawn "ghostty" "-e" "yazi"; }
 	// Mod+O { spawn "obsidian"; }
-	Mod+O { spawn-sh "sh -c 'alacritty -e nvim ~/Documents/notes/ & sleep 0.2 && niri msg action maximize-column'"; }
+	Mod+O { spawn-sh "sh -c 'ghostty -e nvim ~/Documents/notes/ & sleep 0.5 && niri msg action maximize-column'"; }
 	Mod+B hotkey-overlay-title="Open LibreWolf" { spawn "librewolf"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn-sh "noctalia msg session lock"; }
+	Super+Alt+P { spawn-sh "noctalia msg panel-open session"; }
 
 	Shift+Ctrl+Alt+1 { spawn "1password" "--show"; }
 	Ctrl+Alt+Space { spawn "1password" "--quick-access"; }
